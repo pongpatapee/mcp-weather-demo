@@ -15,7 +15,7 @@ async def make_nws_request(url: str) -> dict[str, Any] | None:
     """
     headers = {"User-Agent": USER_AGENT, "Accept": "application/geo+json"}
 
-    with httpx.AsyncClient() as client:
+    async with httpx.AsyncClient() as client:
         try:
             response = await client.get(url, headers=headers, timeout=30)
             response.raise_for_status()
